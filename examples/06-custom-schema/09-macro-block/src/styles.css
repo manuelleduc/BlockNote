@@ -30,6 +30,14 @@
   letter-spacing: 0.01em;
 }
 
+/* The macroLabel sub-block is meant to be edited inline as part of its parent
+   macro, never dragged or removed on its own — hide the side menu (add + drag
+   handle) whenever it's targeting a macroLabel. The SideMenu root already
+   exposes the current block type via `data-block-type`. */
+.bn-side-menu[data-block-type="macroLabel"] {
+  display: none;
+}
+
 [data-color-scheme="dark"] .macro-label {
   color: rgba(255, 255, 255, 0.75);
 }

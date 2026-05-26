@@ -24,8 +24,10 @@ export const macroBlock = createBlockSpec(
     },
     content: "none",
     container: {
+      // At least 2 children so the seeded label + body shape always exists.
+      // No max so the user can press Enter inside the body to add more
+      // paragraphs inside the macro.
       min: 2,
-      max: 2,
       defaultBlocks: ["macroLabel", "paragraph"],
     },
   },
@@ -33,6 +35,16 @@ export const macroBlock = createBlockSpec(
     render: (block) => {
       const wrapper = document.createElement("div");
       wrapper.className = "macro-block";
+      // The side menu (`packages/core/src/extensions/getDraggableBlockFromElement.ts`)
+      // walks up the DOM looking for `data-node-type="blockContainer"` + `data-id`.
+      // Container blocks aren't wrapped in a `blockContainer` PM node, so we
+      // expose those attributes on our wrapper — hovering the macro's
+      // decoration slots will then surface the side menu attached to the
+      // macro itself, letting the user drag the whole block. Hovering on a
+      // child still wins ancestor-traversal because the child's own
+      // `blockContainer` wrapper is closer.
+      wrapper.setAttribute("data-node-type", "blockContainer");
+      wrapper.setAttribute("data-id", block.id);
 
       // We pull from the "registry" what this block should insert before and after
       const definition = macroRegistry[block.props.id];
