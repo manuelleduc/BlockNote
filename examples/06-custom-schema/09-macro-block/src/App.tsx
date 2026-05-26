@@ -5,6 +5,7 @@ import "@blocknote/mantine/style.css";
 import { useCreateBlockNote } from "@blocknote/react";
 
 import { macroBlock } from "./Macro";
+import { macroLabelBlock } from "./MacroLabel";
 import "./styles.css";
 import {useState} from "react";
 
@@ -12,6 +13,7 @@ const schema = BlockNoteSchema.create({
   blockSpecs: {
     ...defaultBlockSpecs,
     macro: macroBlock(),
+    macroLabel: macroLabelBlock(),
   },
 });
 
@@ -24,22 +26,36 @@ export default function App() {
       {
         type: "paragraph",
         content:
-          "Belowz are two macro blocks. Each looks up its before/after content from a global registry by id — the" +
-            " first uses HTML strings, the second uses a live <input> element:",
+          "Below are two macro blocks. Each is a *container* with two children:" +
+          " a rich-text label (a `macroLabel` sub-block) and a paragraph body. The" +
+          " label supports marks (bold, italic, …) and mentions just like any" +
+          " other inline content. The `before`/`after` decorations come from a" +
+          " global registry keyed by the macro's `id` prop.",
       },
       {
         type: "macro",
         props: { id: "warning" },
-        content: "Stay hydrated while editing",
+        children: [
+          { type: "macroLabel", content: "Hydration" },
+          { type: "paragraph", content: "Stay hydrated while editing" },
+        ],
       },
       {
         type: "macro",
         props: { id: "note" },
-        content: "Type a note here, then add a label on the left",
+        children: [
+          { type: "macroLabel", content: "Reminder" },
+          {
+            type: "paragraph",
+            content: "Type a note here, then format the label on the left",
+          },
+        ],
       },
       {
         type: "paragraph",
-        content: "Edit the inline text inside each macro to see it stay live.",
+        content:
+          "Try bolding text in a label, or typing '@' to trigger a mention" +
+          " — the document JSON updates live.",
       },
     ],
   });

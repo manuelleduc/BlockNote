@@ -1,12 +1,12 @@
 .macro-block {
-  align-items: stretch;
+  align-items: flex-start;
   background: rgba(0, 0, 0, 0.03);
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 6px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   flex-grow: 1;
-  gap: 6px;
+  gap: 12px;
   padding: 8px 12px;
 }
 
@@ -16,8 +16,27 @@
 }
 
 .macro-content {
+  display: flex;
+  flex-direction: column;
   flex-grow: 1;
+  gap: 4px;
   min-width: 0;
+}
+
+.macro-label {
+  color: rgba(0, 0, 0, 0.7);
+  font-size: 0.85em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+[data-color-scheme="dark"] .macro-label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.macro-badge-note {
+  background: #dbeafe;
+  color: #1e3a8a;
 }
 
 .macro-slot {
@@ -72,33 +91,3 @@
   text-decoration: underline;
 }
 
-.macro-label-input {
-  background: transparent;
-  border: none;
-  border-radius: 3px;
-  color: inherit;
-  cursor: text;
-  font-family: inherit;
-  font-size: 0.8em;
-  font-weight: 600;
-  outline: none;
-  padding: 2px 6px;
-  width: 140px;
-}
-
-.macro-label-input::placeholder {
-  color: rgba(0, 0, 0, 0.35);
-  font-weight: 500;
-}
-
-.macro-label-input:hover:not(:focus) {
-  background-color: rgba(0, 0, 0, 0.04);
-}
-
-[data-color-scheme="dark"] .macro-label-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
-}
-
-[data-color-scheme="dark"] .macro-label-input:hover:not(:focus) {
-  background-color: rgba(255, 255, 255, 0.06);
-}
