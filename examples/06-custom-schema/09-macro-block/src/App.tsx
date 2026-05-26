@@ -6,6 +6,7 @@ import { useCreateBlockNote } from "@blocknote/react";
 
 import { macroBlock } from "./Macro";
 import "./styles.css";
+import {useState} from "react";
 
 const schema = BlockNoteSchema.create({
   blockSpecs: {
@@ -14,6 +15,8 @@ const schema = BlockNoteSchema.create({
   },
 });
 
+type AppBlock = (typeof schema.BlockNoteEditor)["document"][number];
+
 export default function App() {
   const editor = useCreateBlockNote({
     schema,
@@ -21,7 +24,8 @@ export default function App() {
       {
         type: "paragraph",
         content:
-          "Below are two macro blocks. Each looks up its before/after content from a global registry by id — the first uses HTML strings, the second uses a live <input> element:",
+          "Belowz are two macro blocks. Each looks up its before/after content from a global registry by id — the" +
+            " first uses HTML strings, the second uses a live <input> element:",
       },
       {
         type: "macro",
@@ -40,5 +44,17 @@ export default function App() {
     ],
   });
 
-  return <BlockNoteView editor={editor} />;
+  const [blocks, setBlocks] = useState<AppBlock[]>(editor.document);
+
+  return (<div>
+      <div>
+          <BlockNoteView editor={editor} onChange={() => setBlocks(editor.document)}/>
+      </div>
+      <div>Document JSON:</div>
+      <div className={"item bordered"}>
+        <pre>
+          <code>{JSON.stringify(blocks, null, 2)}</code>
+        </pre>
+      </div>
+  </div>);
 }

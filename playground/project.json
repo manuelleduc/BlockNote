@@ -1,0 +1,11 @@
+{
+  "name": "@blocknote/example-editor",
+  "targets": {
+    "build": {
+      "inputs": [
+        "{projectRoot}/**/*",
+        "{workspaceRoot}/examples/**/*"
+      ]
+    }
+  }
+}
