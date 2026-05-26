@@ -1,0 +1,26 @@
+{
+  "ui-elements-remove": {
+    "title": "Removing UI Elements"
+  },
+  "formatting-toolbar-buttons": {
+    "title": "Adding Formatting Toolbar Buttons"
+  },
+  "formatting-toolbar-block-type-items": {
+    "title": "Adding Block Type Select Items"
+  },
+  "side-menu-buttons": {
+    "title": "Adding Block Side Menu Buttons"
+  },
+  "side-menu-drag-handle-items": {
+    "title": "Adding Drag Handle Menu Items"
+  },
+  "suggestion-menus-slash-menu-items": {
+    "title": "Adding Slash Menu Items"
+  },
+  "suggestion-menus-slash-menu-component": {
+    "title": "Replacing Slash Menu Component"
+  },
+  "custom-ui": {
+    "title": "Custom UI"
+  }
+}

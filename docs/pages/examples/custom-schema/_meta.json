@@ -1,0 +1,14 @@
+{
+  "alert-block": {
+    "title": "Alert Block"
+  },
+  "suggestion-menus-mentions": {
+    "title": "Mentions Menu"
+  },
+  "font-style": {
+    "title": "Font Style"
+  },
+  "pdf-file-block": {
+    "title": "PDF Block"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "minimal": {
+    "title": "Basic Setup"
+  },
+  "block-objects": {
+    "title": "Displaying Document JSON"
+  },
+  "all-blocks": {
+    "title": "Default Schema Showcase"
+  },
+  "selection-blocks": {
+    "title": "Displaying Selected Blocks"
+  },
+  "block-manipulation": {
+    "title": "Manipulating Blocks"
+  },
+  "file-uploading": {
+    "title": "Uploading Files"
+  },
+  "saving-loading": {
+    "title": "Saving & Loading"
+  },
+  "shadcn": {
+    "title": "Use with ShadCN"
+  },
+  "ariakit": {
+    "title": "Use with Ariakit"
+  },
+  "localization": {
+    "title": "Localization (i18n)"
+  }
+}
