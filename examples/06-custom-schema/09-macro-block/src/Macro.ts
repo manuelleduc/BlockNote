@@ -5,20 +5,25 @@ import { macroRegistry } from "./macroRegistry";
 // The Macro block — built with the vanilla `createBlockSpec` API as a
 // *container* block (new in the `feat/nested-blocks` branch).
 //
-// It carries a single `id` prop used to look up the HTML to render in the
+// It carries a single `kind` prop used to look up the HTML to render in the
 // "before" and "after" decoration slots, and hosts two child blocks:
 //   - a `macroLabel` (rich-text label, content: "inline")
 //   - a `paragraph`  (the body)
 //
 // The label is a real sub-block — so it supports marks, mentions, and every
 // other inline feature that the editor's schema provides.
+//
+// Important: the registry key is exposed as `kind`, not `id`. BlockNote's
+// UniqueID extension already owns the `id` attribute on every block, and
+// declaring a custom prop named `id` shadows it — `block.id` would then
+// return the prop's value instead of the unique block identifier.
 export const macroBlock = createBlockSpec(
   {
     type: "macro",
     propSchema: {
       textAlignment: defaultProps.textAlignment,
       textColor: defaultProps.textColor,
-      id: {
+      kind: {
         default: "" as const,
       },
     },
@@ -47,7 +52,7 @@ export const macroBlock = createBlockSpec(
       wrapper.setAttribute("data-id", block.id);
 
       // We pull from the "registry" what this block should insert before and after
-      const definition = macroRegistry[block.props.id];
+      const definition = macroRegistry[block.props.kind];
 
       const before = document.createElement("div");
       before.className = "macro-slot macro-slot-before";

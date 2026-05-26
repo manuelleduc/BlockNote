@@ -26,15 +26,15 @@ export default function App() {
       {
         type: "paragraph",
         content:
-          "Below are two macro blocks. Each is a *container* with two children:" +
+          "Below3 are two macro blocks. Each is a *container* with two children:" +
           " a rich-text label (a `macroLabel` sub-block) and a paragraph body. The" +
           " label supports marks (bold, italic, …) and mentions just like any" +
           " other inline content. The `before`/`after` decorations come from a" +
-          " global registry keyed by the macro's `id` prop.",
+          " global registry keyed by the macro's `kind` prop.",
       },
       {
         type: "macro",
-        props: { id: "warning" },
+        props: { kind: "warning" },
         children: [
           { type: "macroLabel", content: "Hydration" },
           { type: "paragraph", content: "Stay hydrated while editing" },
@@ -42,7 +42,7 @@ export default function App() {
       },
       {
         type: "macro",
-        props: { id: "note" },
+        props: { kind: "note" },
         children: [
           { type: "macroLabel", content: "Reminder" },
           {
