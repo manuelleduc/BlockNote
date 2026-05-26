@@ -16,11 +16,14 @@ export const macroBlock = createBlockSpec(
       id: {
         default: "" as const,
       },
+      label: {
+        default: "" as const,
+      },
     },
     content: "inline",
   },
   {
-    render: (block) => {
+    render: (block, editor) => {
       const wrapper = document.createElement("div");
       wrapper.className = "macro-block";
 
@@ -54,9 +57,32 @@ export const macroBlock = createBlockSpec(
       // and can inject the rich-text content wherever you want
       wrapper.append(before, content, after);
 
+      // Wire any input in the before slot to the block's label prop.
+      const input = before.querySelector("input");
+      if (input) {
+        input.value = block.props.label;
+        input.oninput = (e) => {
+          editor.updateBlock(block, {
+            props: { label: (e.target as HTMLInputElement).value },
+          });
+        };
+      }
+
       return {
         dom: wrapper,
         contentDOM: content,
+        // Patch the input value in-place when attrs change so the NodeView is
+        // not destroyed (which would steal focus on every keystroke).
+        update: (node) => {
+          if (input && document.activeElement !== input) {
+            const newLabel =
+              (node.attrs as Record<string, string>).label ?? "";
+            if (input.value !== newLabel) {
+              input.value = newLabel;
+            }
+          }
+          return true;
+        },
       };
     },
   },
