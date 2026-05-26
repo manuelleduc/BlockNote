@@ -1,0 +1,104 @@
+/* The wrapper is `position: relative` and lays out only its in-flow child
+   (`.macro-content`). That makes `.macro-content`'s bounding box span the
+   wrapper's full width — and since the macro itself sits at the document's
+   left margin like any block, the side menu (which anchors to the contentDOM,
+   i.e. `.macro-content`) ends up in the same gutter as a regular block's
+   drag handle. The before/after decoration slots are taken out of flow with
+   `position: absolute` so they don't push the contentDOM inward. */
+.macro-block {
+  position: relative;
+}
+
+.macro-content {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  /* Leave room for the absolutely-positioned before/after decorations. */
+  padding: 8px 120px;
+}
+
+[data-color-scheme="dark"] .macro-content {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.macro-label {
+  color: rgba(0, 0, 0, 0.7);
+  font-size: 0.85em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* The macroLabel sub-block is meant to be edited inline as part of its parent
+   macro, never dragged or removed on its own — hide the side menu (add + drag
+   handle) whenever it's targeting a macroLabel. The SideMenu root already
+   exposes the current block type via `data-block-type`. */
+.bn-side-menu[data-block-type="macroLabel"] {
+  display: none;
+}
+
+[data-color-scheme="dark"] .macro-label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.macro-badge-note {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.macro-slot {
+  align-items: center;
+  align-self: flex-start;
+  display: inline-flex;
+  user-select: none;
+}
+
+.macro-badge {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.75em;
+  font-weight: 600;
+  gap: 4px;
+  padding: 2px 10px;
+}
+
+.macro-badge-greeting {
+  background: #e0e7ff;
+  color: #312e81;
+}
+
+.macro-badge-warning {
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.macro-emoji {
+  font-size: 1em;
+}
+
+.macro-meta {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 0.8em;
+  font-style: italic;
+}
+
+[data-color-scheme="dark"] .macro-meta {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.macro-link {
+  color: #2563eb;
+  font-size: 0.8em;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.macro-link:hover {
+  text-decoration: underline;
+}
+
