@@ -1,26 +1,29 @@
+/* The wrapper is `position: relative` and lays out only its in-flow child
+   (`.macro-content`). That makes `.macro-content`'s bounding box span the
+   wrapper's full width — and since the macro itself sits at the document's
+   left margin like any block, the side menu (which anchors to the contentDOM,
+   i.e. `.macro-content`) ends up in the same gutter as a regular block's
+   drag handle. The before/after decoration slots are taken out of flow with
+   `position: absolute` so they don't push the contentDOM inward. */
 .macro-block {
-  align-items: flex-start;
+  position: relative;
+}
+
+.macro-content {
   background: rgba(0, 0, 0, 0.03);
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 6px;
   display: flex;
-  flex-direction: row;
-  flex-grow: 1;
-  gap: 12px;
-  padding: 8px 12px;
-}
-
-[data-color-scheme="dark"] .macro-block {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.macro-content {
-  display: flex;
   flex-direction: column;
-  flex-grow: 1;
   gap: 4px;
   min-width: 0;
+  /* Leave room for the absolutely-positioned before/after decorations. */
+  padding: 8px 120px;
+}
+
+[data-color-scheme="dark"] .macro-content {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .macro-label {
